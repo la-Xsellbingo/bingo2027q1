@@ -517,14 +517,14 @@ const PRIVACY_HTML = `<div class="policy">
     <li><b>顯示範圍：</b>本頁僅顯示您的員編、英文名及各項任務累計數，不蒐集、也不顯示任何客戶個人資料。</li>
     <li><b>資料來源：</b>進度由主辦單位定期彙整上傳，非即時資料；實際結果以正式認列為準。</li>
     <li><b>僅限查詢本人：</b>請勿查詢、截圖或轉傳他人進度；請避免在公用裝置使用，查詢完畢請關閉頁面。</li>
-    <li><b>保存期間：</b>活動資料僅保存至活動及獎勵發放作業完成所需期間，之後依公司規定刪除。［保存期間待確認］</li>
-    <li><b>資訊安全：</b>資料依公司資訊安全政策及《個人資料保護法》處理。如有疑問或發現異常，請洽［聯絡窗口待確認］。</li>
+    <li><b>保存期間：</b>本頁的員編、英文名及活動進度保存至 2027/12/31，期滿後刪除；法令另有規定者，依其規定。</li>
+    <li><b>資訊安全：</b>資料依公司資訊安全政策及《個人資料保護法》處理。如有疑問或發現異常，請洽業務規劃部。</li>
   </ol>
 </div>`;
 const showPrivacy = () => modal({title:'資安與個資聲明', html:PRIVACY_HTML, okText:'關閉', cancelText:'', wide:true});
 // 第一次同意後記在這台裝置；聲明內容改版時把版本號 +1，所有人會被要求重新同意一次。
 // 正式版建議改由後端依員編記錄同意時間，可稽核、換裝置也不必重勾。
-const CONSENT_KEY = 'bingo_privacy_consent', CONSENT_VER = '2027Q1-v1';
+const CONSENT_KEY = 'bingo_privacy_consent', CONSENT_VER = '2027Q1-v2';
 // 輸入錯誤鎖定：記在這台裝置，只能擋一般亂試
 const Tries = {
   KEY: 'bingo_login_tries', mem: null,
