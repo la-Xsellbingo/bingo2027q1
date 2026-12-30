@@ -524,6 +524,8 @@ const PRIVACY_HTML = `<div class="policy">
 const showPrivacy = () => modal({title:'資安與個資聲明', html:PRIVACY_HTML, okText:'關閉', cancelText:'', wide:true});
 // 第一次同意後記在這台裝置；聲明內容改版時把版本號 +1，所有人會被要求重新同意一次。
 // 正式版建議改由後端依員編記錄同意時間，可稽核、換裝置也不必重勾。
+// 員編是登入的一半：自己的頁面不顯示；名單只顯示後 2 碼（分辨同處同英文名的人），截圖外流也拿不到完整員編
+const maskId = e => '****' + String(e).slice(-2);
 const CONSENT_KEY = 'bingo_privacy_consent', CONSENT_VER = '2027Q1-v2';
 // 輸入錯誤鎖定：記在這台裝置，只能擋一般亂試
 const Tries = {
@@ -714,7 +716,7 @@ function renderTeam(scope){
   }).sort((a, b) => a.other - b.other || (TEAM.gsort === 'rate' ? b.rate - a.rate || b.avg - a.avg : b.avg - a.avg || b.rate - a.rate));
   rows.sort((a, b) => TEAM.sort === 'lines' ? (b.ev.count - a.ev.count || b.n - a.n) : (b.n - a.n || b.ev.count - a.ev.count));
   const near = rows.filter(x => x.near.length);
-  const who = r => `${esc(r.english_name || '外勤夥伴')}<span class="mid">${esc(r.employee_id)}</span>`;
+  const who = r => `${esc(r.english_name || '外勤夥伴')}<span class="mid">${esc(maskId(r.employee_id))}</span>`;
   const title = scope === 'group' ? '我的小組' : pack.unit_name + (sub ? `・${sub.name}` : '');
   app.innerHTML = `
   <div class="view">
@@ -910,7 +912,7 @@ async function renderPersonal({record, updatedAt, pack, from}){
         <div class="avatar">${esc(initial)}</div>
         <div class="who">
           <div class="name">${esc(name)}</div>
-          <div class="eid">${esc(record.employee_id)}</div>${pack && !from && pack.label ? `<div class="rolechip">${esc(pack.label)}</div>` : ''}
+          ${from ? `<div class="eid">${esc(maskId(record.employee_id))}</div>` : ""}${pack && !from && pack.label ? `<div class="rolechip">${esc(pack.label)}</div>` : ''}
           <div class="upd">最後更新 ${fmtTime(updatedAt)}</div>
         </div>
         <div class="linestat"><div class="n"><span id="lnum">0</span><small>/8</small></div><div class="l">完成連線</div></div>
